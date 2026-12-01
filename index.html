@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1D4F91">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Greek Roots">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>Greek Roots Trainer</title>
+<style>
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/cinzel-latin-500-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Cinzel";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/cinzel-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-latin-400-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-latin-600-normal.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-latin-400-italic.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-greek-400-normal.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-greek-600-normal.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-greek-400-italic.woff2") format("woff2");unicode-range:U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-greek-ext-400-normal.woff2") format("woff2");unicode-range:U+1F00-1FFF}
+@font-face{font-family:"Source Sans 3";font-style:normal;font-weight:600;font-display:swap;src:url("fonts/source-sans-3-greek-ext-600-normal.woff2") format("woff2");unicode-range:U+1F00-1FFF}
+@font-face{font-family:"Source Sans 3";font-style:italic;font-weight:400;font-display:swap;src:url("fonts/source-sans-3-greek-ext-400-italic.woff2") format("woff2");unicode-range:U+1F00-1FFF}
+/* Layout idea: one narrow column, like an inscribed tablet; a single card on cool stone, Aegean blue for the Greek.
+   On a phone the header shrinks to one row and the action buttons are docked at the bottom of the screen. */
+:root{
+  --stone:#ECEEF0; --slab:#FFFFFF; --ink:#1C2330; --muted:#586272; --line:#CBD2D9;
+  --accent:#1D4F91; --accent-soft:#E6EEF8;
+  --good:#1B6E45; --good-soft:#E3F2EA; --bad:#A8271F; --bad-soft:#F8E6E4;
+  --display:"Cinzel","Trajan Pro",Georgia,serif;
+  --body:"Source Sans 3","Segoe UI",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --stone:#13171D; --slab:#1C222B; --ink:#E7EAEE; --muted:#9BA6B4; --line:#323B48;
+    --accent:#8DB8F0; --accent-soft:#1B2838;
+    --good:#6FCB9A; --good-soft:#17291F; --bad:#F0908A; --bad-soft:#321B1A;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --stone:#13171D; --slab:#1C222B; --ink:#E7EAEE; --muted:#9BA6B4; --line:#323B48;
+  --accent:#8DB8F0; --accent-soft:#1B2838;
+  --good:#6FCB9A; --good-soft:#17291F; --bad:#F0908A; --bad-soft:#321B1A;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--stone);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5}
+.wrap{max-width:680px;margin:0 auto;padding:28px 16px 56px;display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:12px}
+h1{font-family:var(--display);font-weight:600;font-size:1.55rem;letter-spacing:.06em;margin:0;text-wrap:balance}
+.tabs{display:flex;gap:6px}
+.tab{font:inherit;font-weight:600;font-size:.95rem;padding:6px 14px;border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:4px;cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--stone);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.view{display:flex;flex-direction:column;gap:16px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between}
+.makeup{font-weight:600}
+.stats{font-size:.9rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.stats b{color:var(--ink)}
+.meter{height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+@media (prefers-reduced-motion: reduce){.meter i{transition:none}}
+.card{position:relative;background:var(--slab);border:1px solid var(--line);border-radius:6px;padding:24px;display:flex;flex-direction:column;gap:16px}
+.step{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-right:7.4rem}
+.prompt{font-size:1.15rem;margin:0}
+.word{font-family:var(--display);font-size:1.9rem;font-weight:500;letter-spacing:.03em;overflow-wrap:anywhere;line-height:1.2}
+.word.root{font-family:var(--body);font-style:italic;font-weight:600;letter-spacing:0;color:var(--accent)}
+.greek{color:var(--accent);font-style:italic}
+.script{font-style:normal}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{font:inherit;text-align:left;padding:11px 14px;border:1px solid var(--line);border-radius:4px;background:var(--stone);color:var(--ink);display:flex;gap:12px}
+button.opt{cursor:pointer}
+button.opt:hover{border-color:var(--accent)}
+.opt .k{font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.tag{margin-left:auto;align-self:center;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+.right .tag{color:var(--good)}
+.wrong .tag{color:var(--bad)}
+.think{margin:0;color:var(--muted)}
+.think b{color:var(--ink);font-variant-numeric:tabular-nums}
+.btn{font:inherit;font-weight:600;padding:10px 18px;border-radius:4px;border:1px solid var(--ink);background:var(--ink);color:var(--stone);cursor:pointer;font-variant-numeric:tabular-nums}
+.btn.ghost{background:var(--slab);color:var(--ink);border-color:var(--line)}
+.btn:disabled{opacity:.35;cursor:default}
+.corner{position:absolute;top:16px;right:16px;display:flex;gap:6px}
+.corner .btn{padding:4px 11px;font-size:.88rem}
+.hint{margin:0;color:var(--muted);font-size:.95rem;border-left:3px solid var(--accent);padding-left:10px}
+.verdict{font-weight:600;padding:8px 12px;border-radius:4px}
+.verdict.good{background:var(--good-soft);color:var(--good)}
+.verdict.bad{background:var(--bad-soft);color:var(--bad)}
+.yours{margin:0;color:var(--bad);font-size:.95rem}
+.etym{border-left:3px solid var(--accent);background:var(--accent-soft);padding:14px 16px;border-radius:0 4px 4px 0;display:flex;flex-direction:column;gap:6px}
+.etym .word{font-size:1.4rem}
+.dock{position:sticky;bottom:0;background:var(--stone);padding-bottom:12px;display:flex;gap:8px}
+.dock:empty{display:none}
+.dock .grow{flex:1}
+.note{font-size:.88rem;color:var(--muted);margin:0;max-width:65ch}
+.family{background:var(--slab);border:1px solid var(--line);border-radius:6px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.family h2{font-family:var(--display);font-weight:500;font-size:1.25rem;margin:0;letter-spacing:.03em}
+.family .parts{color:var(--muted);font-size:.95rem;margin:0}
+ul.plain{margin:0;padding-left:1.15em;display:flex;flex-direction:column;gap:4px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+.family table{min-width:520px}
+th{text-align:left;font-size:.78rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:600}
+th,td{padding:8px 12px 8px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0}
+td:first-child{font-weight:600}
+.pill{display:inline-block;font-size:.72rem;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:1px 7px;border-radius:9px;vertical-align:middle;white-space:nowrap;border:1px solid var(--bad);color:var(--bad);background:var(--bad-soft)}
+.find{display:flex;gap:8px;align-items:center;font-size:.9rem;color:var(--muted)}
+.find input{font:inherit;padding:6px 10px;width:11rem;max-width:100%;border:1px solid var(--line);border-radius:4px;background:var(--stone);color:var(--ink)}
+#families{display:flex;flex-direction:column;gap:16px}
+.setrow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.setrow select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:4px;background:var(--stone);color:var(--ink)}
+[hidden]{display:none!important}
+@media (max-width:560px){
+  .wrap{padding:10px 16px 96px;gap:12px}
+  header{flex-wrap:nowrap;align-items:center;padding-bottom:10px}
+  h1{font-size:1.05rem;white-space:nowrap}
+  .wide{display:none}
+  .tab{padding:6px 10px;font-size:.9rem}
+  .view{gap:12px}
+  .card{padding:18px;gap:12px}
+  .corner{top:10px;right:10px}
+  .prompt{font-size:1.05rem}
+  .word{font-size:1.6rem}
+  .etym{padding:12px 14px}
+  .dock{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:10px 16px calc(10px + env(safe-area-inset-bottom, 0px));border-top:1px solid var(--line)}
+  .dock .btn{padding:14px 14px;font-size:1rem}
+}
+/* Short phone screens: tighten the spacing so a question and its answer still fit above the buttons. */
+@media (max-width:560px) and (max-height:620px){
+  .wrap{gap:8px;padding-top:6px}
+  header{padding-bottom:6px}
+  .view{gap:8px}
+  .card{padding:14px;gap:8px}
+  .corner{top:7px;right:8px}
+  .word{font-size:1.4rem}
+  .opts{gap:6px}
+  .opt{padding:8px 12px}
+  .verdict{padding:6px 10px}
+  .etym{padding:8px 12px;gap:3px}
+  .etym .word{font-size:1.2rem}
+  .dock{padding-top:8px}
+  .dock .btn{padding:12px 14px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Greek Roots<span class="wide"> Trainer</span></h1>
+    <button class="tab" id="nav">About</button>
+  </header>
+
+  <section class="view" id="view-test">
+    <div class="bar">
+      <div class="makeup" id="makeup"></div>
+      <div class="stats" aria-live="polite"><b id="st-m">0</b> of <b id="st-n">10</b> done</div>
+    </div>
+    <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+    <div class="card" id="card"></div>
+    <div class="dock" id="dock"></div>
+  </section>
+
+  <section class="view" id="view-about" hidden>
+    <div class="family">
+      <h2>Session size</h2>
+      <div class="setrow"><label for="set-questions">Questions in a session</label><select id="set-questions"></select></div>
+      <p class="parts" id="set-note"></p>
+    </div>
+    <div class="family">
+      <h2>How a session works</h2>
+      <ul class="plain">
+        <li id="how-size"></li>
+        <li id="how-parts"></li>
+        <li>Every question hides its options for 5 seconds so you can think of the answer first. To see them sooner, tap any empty part of the screen, or the button at the bottom.</li>
+        <li>Every question has a Hint button in the corner of its card. It shows other words built on the same root, and you can use it before or after the options appear.</li>
+        <li>After you answer, the answer stays for 5 seconds and the next question arrives by itself. Pause holds it there, and Next skips the wait.</li>
+        <li>Back shows the questions you have already answered, at any time, and one button returns you to where you were.</li>
+        <li>A missed question returns a couple of cards later, within the same part.</li>
+        <li>At the end you can review every question, with no time limit.</li>
+      </ul>
+    </div>
+    <div class="family">
+      <h2>What is saved</h2>
+      <p class="parts">Only the session size you choose above, kept in this browser. The app keeps no record of what you have answered, on this device or anywhere else, and sends nothing.</p>
+      <p class="parts" id="offline-note" hidden></p>
+    </div>
+    <div class="family">
+      <h2>The roots</h2>
+      <div class="bar">
+        <div id="bank"></div>
+        <label class="find" for="find">Find <input id="find" type="search" placeholder="word or root" autocomplete="off"></label>
+      </div>
+      <p class="parts">These words were chosen because the Greek root is easy to see in the spelling. Most of them reached English through Latin or French, and many scientific words were put together from Greek parts in modern times. Where a part is not Greek (such as the Latin <i>de-</i> in <i>dehydrate</i>), the table says so. The tables show how each word is built from its parts.</p>
+    </div>
+    <div id="families"></div>
+  </section>
+</div>
+
+<script>
+// Each word: [word, how it is built, literal sense, meaning]
+// A root's "stems" are the spellings it takes in English words. Every build line names its parts by those
+// same spellings, so the quiz can tell when a word holds a second root from the bank.
+const ROOTS = [
+ {id:"graphein", name:"graphein", parts:"γράφειν", stems:"graph-, gram-", gloss:"to write", w:[
+  ["paragraph","para- (beside) + graph- (write)","written beside: a mark in the margin","a distinct section of writing on one idea"],
+  ["calligraphy","calli- (beauty) + graph- (write) + -y","beautiful writing","the art of decorative handwriting"],
+  ["graphite","graph- (write) + -ite (mineral)","the writing mineral","the soft carbon used in pencils"],
+  ["choreography","chore- (dance) + graph- (write) + -y","dance-writing","the designing of dance movements"],
+  ["diagram","dia- (across) + gram- (something drawn)","something marked out with lines","a simplified drawing that shows how something works"],
+  ["grammar","gram- (letter) + -mar (worn down from -matike, the art of)","the art of letters","the rules for how the words of a language fit together"],
+  ["anagram","ana- (back, anew) + gram- (letter)","letters put back in a new order","a word made by rearranging the letters of another"],
+  ["epigram","epi- (upon) + gram- (something written)","an inscription","a short, witty saying"]
+ ]},
+ {id:"logos", name:"logos", parts:"λόγος", stems:"log-, -logy", gloss:"word, reason", w:[
+  ["dialogue","dia- (across, between) + log- (speech)","speech going across","a conversation between two or more people"],
+  ["monologue","mono- (alone) + log- (speech)","speaking alone","a long speech by one person"],
+  ["logic","log- (reason) + -ic (art of)","the art of reason","the principles of correct reasoning"],
+  ["prologue","pro- (before) + log- (speech)","a speech before","an introduction to a play or book"],
+  ["epilogue","epi- (upon, in addition) + log- (speech)","words added on","a closing section added to a book or play"],
+  ["apology","apo- (away, off) + log- (speech) + -y","a speech in one's defense","an expression of regret; formerly, a formal defense"],
+  ["analogy","ana- (according to) + log- (ratio, reason) + -y","according to ratio","a comparison that explains one thing by another"],
+  ["eulogy","eu- (well) + log- (speak) + -y","speaking well","a speech in praise of someone, usually at a funeral"]
+ ]},
+ {id:"chronos", name:"chronos", parts:"χρόνος", stems:"chron-", gloss:"time", w:[
+  ["chronic","chron- (time) + -ic (relating to)","of time","lasting a long time or constantly recurring"],
+  ["chronology","chron- (time) + -logy (account of)","an account of time","the order of events in time"],
+  ["synchronize","syn- (together) + chron- (time) + -ize","to share the same time","to make things happen at the same moment"],
+  ["chronicle","chron- (time) + -icle (from chronika, annals)","a record of times","a record of events in the order they happened"],
+  ["anachronism","ana- (back, against) + chron- (time) + -ism","against time","something placed in the wrong period of history"],
+  ["chronometer","chron- (time) + meter (measure)","time-measurer","a very accurate clock"]
+ ]},
+ {id:"bios", name:"bios", parts:"βίος", stems:"bio-", gloss:"life", w:[
+  ["biology","bio- (life) + -logy (study of)","the study of life","the science of living things"],
+  ["biography","bio- (life) + graph- (write) + -y","life-writing","the story of a person's life written by someone else"],
+  ["antibiotic","anti- (against) + bio- (life) + -tic","against life, meaning the life of microbes","a medicine that kills bacteria"],
+  ["biosphere","bio- (life) + spher- (globe)","the life-globe","the parts of the earth where living things exist"],
+  ["symbiosis","sym- (together) + bio- (life) + -sis (process)","living together","a close partnership between two different species"],
+  ["biome","bio- (life) + -ome (mass, whole)","a mass of living things","a large natural community of plants and animals, such as a desert or a rain forest"],
+  ["biopsy","bio- (life) + ops- (sight) + -y","a look at living tissue","the removal of living tissue for examination"]
+ ]},
+ {id:"anthropos", name:"anthropos", parts:"ἄνθρωπος", stems:"anthrop-", gloss:"human being", w:[
+  ["anthropology","anthrop- (human) + -logy (study of)","the study of humans","the study of human societies and cultures"],
+  ["philanthropy","phil- (loving) + anthrop- (human) + -y","love of humankind","generous giving for the good of others"],
+  ["misanthrope","mis- (hating) + anthrop- (human)","hater of humankind","a person who dislikes people in general"],
+  ["anthropoid","anthrop- (human) + -oid (resembling)","human-like","resembling a human, as the great apes do"],
+  ["anthropomorphic","anthrop- (human) + morph- (form) + -ic","of human form","giving human traits to animals, gods or objects"],
+  ["anthropocentric","anthrop- (human) + centr- (center) + -ic","human-centered","treating humans as the center of everything"]
+ ]},
+ {id:"phone", name:"phone", parts:"φωνή", stems:"phon-", gloss:"voice, sound", w:[
+  ["telephone","tele- (far) + phon- (sound)","far sound","a device for speaking with someone far away"],
+  ["microphone","micro- (small) + phon- (sound)","small sound","a device that picks up sound to amplify or record it"],
+  ["symphony","sym- (together) + phon- (sound) + -y","sounding together","a long musical work for full orchestra"],
+  ["phonetic","phon- (sound) + -etic (relating to)","of spoken sounds","relating to the sounds of speech"],
+  ["megaphone","mega- (great) + phon- (sound)","great sound","a cone-shaped device for making the voice louder"],
+  ["cacophony","caco- (bad) + phon- (sound) + -y","bad sound","a harsh, jarring mixture of sounds"],
+  ["euphony","eu- (good) + phon- (sound) + -y","good sound","a pleasing quality of sound"]
+ ]},
+ {id:"skopein", name:"skopein", parts:"σκοπεῖν", stems:"scop-", gloss:"to look at", w:[
+  ["telescope","tele- (far) + scop- (look)","far-looker","an instrument for seeing distant objects"],
+  ["microscope","micro- (small) + scop- (look)","small-looker","an instrument for seeing very small things"],
+  ["periscope","peri- (around) + scop- (look)","looking around","a tube with mirrors for seeing over or around an obstacle"],
+  ["stethoscope","stetho- (chest) + scop- (examine)","chest-examiner","an instrument for listening to the heart and lungs"],
+  ["horoscope","horo- (hour) + scop- (watch)","watcher of the hour","a forecast based on the position of the stars at a person's birth"],
+  ["kaleidoscope","kal- (beautiful) + eido- (form) + scop- (look)","viewer of beautiful forms","a tube of mirrors and colored pieces that shows changing patterns"],
+  ["endoscope","endo- (within) + scop- (look)","inside-looker","an instrument for looking inside the body"]
+ ]},
+ {id:"metron", name:"metron", parts:"μέτρον", stems:"metr-, meter", gloss:"measure", w:[
+  ["thermometer","therm- (heat) + meter (measure)","heat-measurer","an instrument for measuring temperature"],
+  ["diameter","dia- (across) + meter (measure)","the measure across","a straight line through the center of a circle"],
+  ["perimeter","peri- (around) + meter (measure)","the measure around","the distance around the edge of a shape"],
+  ["symmetry","sym- (together) + metr- (measure) + -y","measuring alike","exact matching of the two halves of something"],
+  ["geometry","geo- (earth) + metr- (measure) + -y","earth-measuring","the mathematics of shapes, lines and angles"],
+  ["metric","metr- (measure) + -ic","of measure","relating to measurement, or to the system based on the meter"],
+  ["barometer","baro- (weight, pressure) + meter (measure)","pressure-measurer","an instrument that measures air pressure"],
+  ["metronome","metr- (measure) + nom- (rule)","rule of the measure","a device that ticks a steady beat for musicians"]
+ ]},
+ {id:"ge", name:"ge", parts:"γῆ", stems:"geo-", gloss:"earth", w:[
+  ["geography","geo- (earth) + graph- (write) + -y","earth-writing","the study of the lands, features and peoples of the earth"],
+  ["geology","geo- (earth) + -logy (study of)","the study of the earth","the science of rocks and the structure of the earth"],
+  ["geothermal","geo- (earth) + therm- (heat) + -al","of the earth's heat","relating to heat from inside the earth"],
+  ["geocentric","geo- (earth) + centr- (center) + -ic","earth-centered","having the earth as the center"],
+  ["geode","geo- (earth) + -ode (like)","earth-like","a hollow rock lined with crystals"],
+  ["geopolitics","geo- (earth) + polit- (city, state) + -ics","earth-politics","the way geography shapes relations between countries"]
+ ]},
+ {id:"hydor", name:"hydor", parts:"ὕδωρ", stems:"hydr-", gloss:"water", w:[
+  ["hydrant","hydr- (water) + -ant","a water outlet","a street pipe that firefighters draw water from"],
+  ["hydrate","hydr- (water) + -ate","to water","to supply with water"],
+  ["dehydrate","de- (remove; a Latin prefix) + hydr- (water) + -ate","to un-water","to lose or remove water"],
+  ["hydraulic","hydr- (water) + aul- (pipe) + -ic","of a water pipe","worked by the pressure of a liquid"],
+  ["hydrogen","hydr- (water) + gen- (producing)","water-maker","the lightest gas, which forms water when it burns"],
+  ["hydrophobia","hydr- (water) + phob- (fear) + -ia","fear of water","a strong fear of water; an old name for rabies"],
+  ["hydroponics","hydr- (water) + pon- (labor) + -ics","water-work","growing plants in water instead of soil"]
+ ]},
+ {id:"therme", name:"therme", parts:"θέρμη", stems:"therm-", gloss:"heat", w:[
+  ["thermal","therm- (heat) + -al","of heat","relating to heat"],
+  ["thermostat","therm- (heat) + stat- (standing still)","heat-steadier","a device that keeps temperature at a set level"],
+  ["thermos","therm- (hot) + -os","hot","a container that keeps drinks hot or cold"],
+  ["hypothermia","hypo- (under) + therm- (heat) + -ia (condition)","under-heat","a dangerously low body temperature"],
+  ["exothermic","exo- (outside) + therm- (heat) + -ic","heat going out","giving off heat, as some chemical reactions do"],
+  ["thermodynamics","therm- (heat) + dynam- (power) + -ics","heat-power","the physics of heat and energy"]
+ ]},
+ {id:"phos", name:"phos, photos", parts:"φῶς, genitive φωτός", stems:"phot-, phos-", gloss:"light", w:[
+  ["photograph","phot- (light) + graph- (write)","light-writing","a picture made by light falling on film or a sensor"],
+  ["photon","phot- (light) + -on (particle)","a light particle","a particle of light"],
+  ["photosynthesis","phot- (light) + syn- (together) + thes- (placing) + -is","putting together with light","the way plants make food from sunlight"],
+  ["photogenic","phot- (light) + gen- (producing) + -ic","produced by light","looking attractive in photographs"],
+  ["phosphorus","phos- (light) + phor- (bearing) + -us","light-bearer","a chemical element that glows in the dark"],
+  ["photophobia","phot- (light) + phob- (fear) + -ia","fear of light","painful sensitivity of the eyes to light"]
+ ]},
+ {id:"morphe", name:"morphe", parts:"μορφή", stems:"morph-", gloss:"form, shape", w:[
+  ["metamorphosis","meta- (change) + morph- (form) + -osis (process)","a change of form","a complete change of form, as from caterpillar to butterfly"],
+  ["amorphous","a- (without) + morph- (form) + -ous","without form","having no definite shape"],
+  ["morphology","morph- (form) + -logy (study of)","the study of form","the study of the form of living things or of words"],
+  ["polymorphic","poly- (many) + morph- (form) + -ic","of many forms","occurring in several different forms"],
+  ["morpheme","morph- (form) + -eme (unit)","a unit of form","the smallest part of a word that carries meaning"]
+ ]},
+ {id:"psyche", name:"psyche", parts:"ψυχή", stems:"psych-", gloss:"soul, mind", w:[
+  ["psychology","psych- (mind) + -logy (study of)","the study of the mind","the science of mind and behavior"],
+  ["psychic","psych- (soul, mind) + -ic","of the soul","relating to the mind; claiming powers such as mind-reading"],
+  ["psychiatry","psych- (mind) + iatr- (healing) + -y","mind-healing","the branch of medicine that treats mental illness"],
+  ["psychosis","psych- (mind) + -osis (condition)","a condition of the mind","a severe mental disorder with loss of contact with reality"],
+  ["psychopath","psych- (mind) + path- (suffering)","one with a suffering mind","a person with a disorder marked by a lack of conscience"],
+  ["psychosomatic","psych- (mind) + somat- (body) + -ic","of mind and body","of physical symptoms that are caused by the mind"]
+ ]},
+ {id:"theos", name:"theos", parts:"θεός", stems:"the-", gloss:"god", w:[
+  ["theology","the- (god) + -logy (study of)","the study of god","the study of religion and the nature of God"],
+  ["atheist","a- (without) + the- (god) + -ist","one without a god","a person who does not believe in any god"],
+  ["monotheism","mono- (one) + the- (god) + -ism","one-god belief","belief in a single god"],
+  ["polytheism","poly- (many) + the- (god) + -ism","many-god belief","belief in many gods"],
+  ["pantheon","pan- (all) + the- (god) + -on","of all the gods","all the gods of a people; a group of honored figures"],
+  ["theocracy","the- (god) + -cracy (rule)","rule by god","government by religious leaders"],
+  ["apotheosis","apo- (from, marking a change) + the- (god) + -osis (process)","a making into a god","the raising of a person to the rank of a god; the highest point of something"]
+ ]},
+ {id:"demos", name:"demos", parts:"δῆμος", stems:"dem-", gloss:"the people", w:[
+  ["democracy","dem- (people) + -cracy (rule)","rule by the people","government by the people, usually through elected representatives"],
+  ["epidemic","epi- (upon) + dem- (people) + -ic","upon the people","a disease spreading quickly through a community"],
+  ["pandemic","pan- (all) + dem- (people) + -ic","of all the people","a disease spreading across many countries"],
+  ["demographic","dem- (people) + graph- (write) + -ic","writing about the people","relating to the statistics of a population"],
+  ["endemic","en- (in) + dem- (people) + -ic","within a people","regularly found in a particular place or group"],
+  ["demagogue","dem- (people) + agog- (leader)","leader of the people","a leader who wins support by stirring up emotion and prejudice"]
+ ]},
+ {id:"kratos", name:"kratos", parts:"κράτος", stems:"crat-, -cracy", gloss:"power, rule", w:[
+  ["aristocracy","aristo- (best) + -cracy (rule)","rule by the best","the nobility; government by a privileged class"],
+  ["democrat","dem- (people) + crat- (ruler)","one for rule by the people","a supporter of government by the people"],
+  ["autocrat","auto- (self) + crat- (ruler)","ruling by oneself","a ruler with unlimited power"],
+  ["technocrat","techn- (skill) + crat- (ruler)","ruler by skill","an expert who holds power because of technical knowledge"],
+  ["plutocracy","pluto- (wealth) + -cracy (rule)","rule by wealth","government by the rich"],
+  ["kleptocracy","klepto- (thief) + -cracy (rule)","rule by thieves","government by leaders who steal from the country"]
+ ]},
+ {id:"arche", name:"arche", parts:"ἀρχή", stems:"arch-", gloss:"beginning, rule", w:[
+  ["monarchy","mon- (alone) + arch- (rule) + -y","rule by one","government headed by a king or queen"],
+  ["anarchy","an- (without) + arch- (ruler) + -y","without a ruler","the absence of government; disorder"],
+  ["hierarchy","hier- (sacred) + arch- (rule) + -y","sacred rule","a system of ranks one above another"],
+  ["patriarch","patri- (father, clan) + arch- (ruler)","father-ruler","the male head of a family or tribe"],
+  ["archaic","arch- (beginning) + -aic","from the beginning","very old or old-fashioned"],
+  ["archaeology","archaeo- (ancient, from arch-, beginning) + -logy (study of)","the study of ancient things","the study of the past through what people left behind"],
+  ["oligarchy","olig- (few) + arch- (rule) + -y","rule by a few","government by a small group"],
+  ["archetype","arch- (first) + typ- (model)","first model","the original pattern of which later things are copies; a perfect typical example"]
+ ]},
+ {id:"polis", name:"polis", parts:"πόλις", stems:"polis, polit-", gloss:"city", w:[
+  ["metropolis","metro- (mother) + polis (city)","mother city","a very large and important city"],
+  ["politics","polit- (citizen) + -ics","the affairs of the city","the activities of governing a country or area"],
+  ["acropolis","acro- (topmost) + polis (city)","upper city","the fortified hilltop of an ancient Greek city"],
+  ["cosmopolitan","cosm- (world) + polit- (citizen) + -an","citizen of the world","at home in many countries and cultures"],
+  ["necropolis","necro- (dead) + polis (city)","city of the dead","a large ancient cemetery"],
+  ["megalopolis","megalo- (great) + polis (city)","great city","a huge urban region of several joined cities"]
+ ]},
+ {id:"philos", name:"philos", parts:"φίλος", stems:"phil-", gloss:"loving", w:[
+  ["philosophy","phil- (loving) + soph- (wisdom) + -y","love of wisdom","the study of basic questions about existence, knowledge and right conduct"],
+  ["bibliophile","bibli- (book) + phil- (loving)","book-lover","a person who loves or collects books"],
+  ["philharmonic","phil- (loving) + harmon- (harmony) + -ic","loving harmony","devoted to music; a word often used in the names of orchestras"],
+  ["cinephile","cine- (motion picture) + phil- (loving)","film-lover","a person devoted to films"],
+  ["philology","phil- (loving) + log- (word) + -y","love of words","the study of language in historical texts"],
+  ["hemophilia","hem- (blood) + phil- (tendency toward) + -ia","a tendency to bleed","a disorder in which the blood does not clot normally"]
+ ]},
+ {id:"phobos", name:"phobos", parts:"φόβος", stems:"phob-", gloss:"fear", w:[
+  ["phobia","phob- (fear) + -ia (condition)","a condition of fear","an extreme, irrational fear"],
+  ["arachnophobia","arachn- (spider) + phob- (fear) + -ia","spider-fear","an extreme fear of spiders"],
+  ["xenophobia","xeno- (stranger) + phob- (fear) + -ia","stranger-fear","fear or hatred of foreigners"],
+  ["acrophobia","acro- (height, topmost) + phob- (fear) + -ia","height-fear","an extreme fear of heights"],
+  ["agoraphobia","agora (marketplace) + phob- (fear) + -ia","fear of the marketplace","an extreme fear of open or crowded places"],
+  ["technophobe","techn- (craft) + phob- (fear)","one who fears technology","a person who dislikes or avoids new technology"]
+ ]},
+ {id:"sophos", name:"sophos", parts:"σοφός", stems:"soph-", gloss:"wise", w:[
+  ["sophist","soph- (wise) + -ist","a wise man, an expert","in ancient Greece, a paid teacher of rhetoric; a clever but misleading arguer"],
+  ["sophisticated","soph- (wise, clever) + -isticated","treated with a sophist's cleverness, no longer simple","worldly and refined; complex and advanced"],
+  ["sophistry","soph- (wise, clever) + -istry","the sophist's art","clever reasoning meant to deceive"],
+  ["sophomore","sophum (an old form of sophism, a clever argument, from soph-) + -er (one who)","one who practices arguing","a second-year student"]
+ ]},
+ {id:"autos", name:"autos", parts:"αὐτός", stems:"auto-, aut-", gloss:"self", w:[
+  ["autograph","auto- (self) + graph- (write)","self-written","a person's own signature"],
+  ["automatic","auto- (self) + mat- (acting, thinking) + -ic","self-acting","working by itself"],
+  ["autobiography","auto- (self) + bio- (life) + graph- (write) + -y","self-life-writing","the story of one's own life, written by oneself"],
+  ["autonomy","auto- (self) + nom- (law) + -y","self-law","the right to govern oneself"],
+  ["autopsy","aut- (self) + ops- (sight) + -y","seeing for oneself","the examination of a body after death"],
+  ["autodidact","auto- (self) + didact- (taught)","self-taught","a person who has taught themselves"]
+ ]},
+ {id:"tele", name:"tele", parts:"τῆλε", stems:"tele-", gloss:"far off", w:[
+  ["telegraph","tele- (far) + graph- (write)","far-writing","a system for sending coded messages over wires"],
+  ["telegram","tele- (far) + gram- (something written)","a far-written message","a message sent by telegraph"],
+  ["telepathy","tele- (far) + path- (feeling) + -y","far-feeling","supposed communication directly from mind to mind"],
+  ["telephoto","tele- (far) + phot- (light)","far light","of a camera lens that makes distant objects look close"],
+  ["telemetry","tele- (far) + metr- (measure) + -y","far-measuring","the sending of instrument readings from a distance"],
+  ["telekinesis","tele- (far) + kine- (move) + -sis","far-moving","the supposed moving of objects by the mind alone"]
+ ]},
+ {id:"mikros", name:"mikros", parts:"μικρός", stems:"micro-", gloss:"small", w:[
+  ["microbe","micro- (small) + bio- (life)","small life","a tiny living thing, such as a bacterium, seen only under a microscope"],
+  ["microcosm","micro- (small) + cosm- (world)","small world","a small place or thing that mirrors a larger one"],
+  ["micrometer","micro- (small) + meter (measure)","small-measurer","a tool for measuring very small distances"],
+  ["microorganism","micro- (small) + organ- (instrument) + -ism","small organism","any living thing too small to be seen with the naked eye"],
+  ["microbiology","micro- (small) + bio- (life) + -logy (study of)","the study of small life","the science of microscopic living things"]
+ ]},
+ {id:"pathos", name:"pathos", parts:"πάθος", stems:"path-", gloss:"feeling, suffering", w:[
+  ["sympathy","sym- (together) + path- (feeling) + -y","feeling together","sorrow for someone else's trouble"],
+  ["empathy","em- (in) + path- (feeling) + -y","feeling into","the ability to share another person's feelings"],
+  ["apathy","a- (without) + path- (feeling) + -y","without feeling","lack of interest or concern"],
+  ["pathetic","path- (feeling) + -etic","arousing feeling","arousing pity; miserably inadequate"],
+  ["antipathy","anti- (against) + path- (feeling) + -y","feeling against","a strong dislike"],
+  ["pathology","path- (suffering, disease) + -logy (study of)","the study of suffering","the study of the causes and effects of disease"],
+  ["pathogen","path- (disease) + gen- (producing)","disease-producer","an agent, such as a virus or bacterium, that causes disease"]
+ ]},
+ {id:"onoma", name:"onoma, onyma", parts:"ὄνομα, in compounds ὄνυμα", stems:"onym-, onomat-", gloss:"name", w:[
+  ["synonym","syn- (together) + onym- (name)","named together","a word that means the same as another"],
+  ["antonym","ant- (opposite) + onym- (name)","opposite name","a word that means the opposite of another"],
+  ["anonymous","an- (without) + onym- (name) + -ous","without a name","with the name unknown or withheld"],
+  ["pseudonym","pseud- (false) + onym- (name)","false name","a made-up name, especially an author's"],
+  ["homonym","hom- (same) + onym- (name)","same name","a word spelled or pronounced like another but with a different meaning"],
+  ["acronym","acr- (tip, topmost) + onym- (name)","a name from the tips","a word formed from the first letters of other words"],
+  ["eponym","ep- (upon) + onym- (name)","named upon","a person after whom something is named"],
+  ["onomatopoeia","onomat- (name) + poie- (make) + -ia","name-making","a word that imitates the sound it names"]
+ ]},
+ {id:"techne", name:"techne", parts:"τέχνη", stems:"techn-", gloss:"art, skill", w:[
+  ["technology","techn- (craft) + -logy (account of)","an account of a craft","the use of science for practical purposes"],
+  ["technique","techn- (skill) + -ique","a skilled way","a particular way of doing something skillfully"],
+  ["technical","techn- (skill) + -ical","of a craft","relating to a particular skill, craft or science"],
+  ["polytechnic","poly- (many) + techn- (skill) + -ic","of many skills","a school teaching many applied sciences and trades"],
+  ["pyrotechnics","pyr- (fire) + techn- (craft) + -ics","fire-craft","the art of making or setting off fireworks"]
+ ]},
+ {id:"kosmos", name:"kosmos", parts:"κόσμος", stems:"cosm-", gloss:"order, world", w:[
+  ["cosmos","cosm- (order, world) + -os","the ordered world","the universe seen as an ordered whole"],
+  ["cosmic","cosm- (world) + -ic","of the universe","relating to the universe; vast"],
+  ["cosmetic","cosm- (order, adornment) + -etic","skilled in arranging","improving the appearance; a product put on the body for beauty"],
+  ["cosmology","cosm- (world) + -logy (study of)","the study of the universe","the science of the origin and structure of the universe"],
+  ["macrocosm","macro- (large) + cosm- (world)","large world","the whole of a complex structure, especially the universe"]
+ ]},
+ {id:"kyklos", name:"kyklos", parts:"κύκλος", stems:"cycl-", gloss:"circle, wheel", w:[
+  ["cycle","cycl- (circle)","a circle","a series of events that repeats in the same order"],
+  ["tricycle","tri- (three) + cycl- (wheel)","three-wheeler","a vehicle with three wheels"],
+  ["cyclone","cycl- (circle, whirl) + -one","a whirling","a violent rotating storm"],
+  ["cyclical","cycl- (circle) + -ical","circular","happening in repeating rounds"],
+  ["encyclopedia","en- (in) + cycl- (circle) + ped- (education) + -ia","education in the whole circle of learning","a reference work with articles on all branches of knowledge"],
+  ["cyclops","cycl- (circle) + ops- (eye)","round-eye","a one-eyed giant of Greek myth"]
+ ]},
+ {id:"dynamis", name:"dynamis", parts:"δύναμις", stems:"dynam-, dynast-", gloss:"power", w:[
+  ["dynamic","dynam- (power) + -ic","powerful","full of energy and change"],
+  ["dynamite","dynam- (power) + -ite","power-stuff","a powerful explosive"],
+  ["dynamo","dynam- (power) + -o","power","a machine that turns motion into electricity; a tireless person"],
+  ["dynasty","dynast- (lord, one with power) + -y","lordship","a line of rulers from one family"],
+  ["aerodynamic","aer- (air) + dynam- (power) + -ic","of air-power","shaped to move smoothly through air"]
+ ]},
+ {id:"genos", name:"genos", parts:"γένος", stems:"gen-", gloss:"birth, kind", w:[
+  ["genesis","gen- (birth, origin) + -esis","a coming into being","the origin or beginning of something"],
+  ["genetic","gen- (origin) + -etic","of origin","relating to genes and heredity"],
+  ["oxygen","oxy- (sharp, acid) + gen- (producing)","acid-maker","the gas in air that living things breathe"],
+  ["genealogy","genea- (descent, from gen-, birth) + -logy (account of)","an account of a family","the study of family history and descent"],
+  ["homogeneous","homo- (same) + gen- (kind) + -eous","of the same kind","made up of parts that are all alike"],
+  ["heterogeneous","hetero- (different) + gen- (kind) + -eous","of different kinds","made up of parts that are unlike"],
+  ["carcinogen","carcino- (crab, cancer) + gen- (producing)","cancer-producer","a substance that can cause cancer"],
+  ["eugenics","eu- (good) + gen- (birth) + -ics","good birth","the discredited idea of improving a population by controlled breeding"]
+ ]},
+ {id:"opsis", name:"opsis", parts:"ὄψις", stems:"opt-, ops-", gloss:"sight", w:[
+  ["optical","opt- (sight) + -ical","of sight","relating to sight or to light"],
+  ["optician","opt- (sight) + -ician","a sight specialist","a person who makes or sells eyeglasses"],
+  ["optics","opt- (sight) + -ics","the science of sight","the science of light and vision"],
+  ["synopsis","syn- (together) + ops- (sight) + -is","a seeing all together","a brief summary"],
+  ["optometrist","opt- (sight) + metr- (measure) + -ist","sight-measurer","a specialist who tests eyes and prescribes lenses"]
+ ]},
+ {id:"pous", name:"pous, podos", parts:"πούς, genitive ποδός", stems:"pod-, pus", gloss:"foot", w:[
+  ["tripod","tri- (three) + pod- (foot)","three-footed","a three-legged stand"],
+  ["podium","pod- (foot) + -ium","a little foot, a base","a small raised platform for a speaker"],
+  ["octopus","octo- (eight) + pus (foot)","eight-footed","a sea animal with eight arms"],
+  ["podiatrist","pod- (foot) + iatr- (healer) + -ist","foot-healer","a specialist in care of the feet"],
+  ["arthropod","arthro- (joint) + pod- (foot)","jointed foot","an animal with a jointed body and legs, such as an insect or crab"],
+  ["platypus","platy- (flat) + pus (foot)","flat-footed","an egg-laying Australian mammal with a bill like a duck's"],
+  ["antipodes","anti- (opposite) + pod- (foot) + -es","with feet opposite","places on exactly opposite sides of the earth"]
+ ]},
+ {id:"derma", name:"derma", parts:"δέρμα", stems:"derm-, dermat-", gloss:"skin", w:[
+  ["dermatologist","dermat- (skin) + -logy (study of) + -ist","one who studies skin","a doctor who treats the skin"],
+  ["epidermis","epi- (upon) + derm- (skin) + -is","upon the skin","the outer layer of the skin"],
+  ["dermatitis","dermat- (skin) + -itis (inflammation)","skin inflammation","red, itchy inflammation of the skin"],
+  ["hypodermic","hypo- (under) + derm- (skin) + -ic","under the skin","injected beneath the skin"],
+  ["pachyderm","pachy- (thick) + derm- (skin)","thick-skinned","a large thick-skinned animal such as an elephant"],
+  ["taxidermy","taxi- (arrangement) + derm- (skin) + -y","arranging skins","the art of stuffing and mounting animal skins"]
+ ]},
+ {id:"kardia", name:"kardia", parts:"καρδία", stems:"cardi-", gloss:"heart", w:[
+  ["cardiac","cardi- (heart) + -ac","of the heart","relating to the heart"],
+  ["cardiology","cardi- (heart) + -logy (study of)","the study of the heart","the branch of medicine dealing with the heart"],
+  ["cardiogram","cardi- (heart) + gram- (something written)","heart-writing","a recorded tracing of the heart's activity"],
+  ["pericardium","peri- (around) + cardi- (heart) + -um","around the heart","the sac that surrounds the heart"],
+  ["tachycardia","tachy- (swift) + cardi- (heart) + -a","swift heart","an abnormally fast heartbeat"]
+ ]},
+ {id:"neuron", name:"neuron", parts:"νεῦρον", stems:"neur-", gloss:"nerve", w:[
+  ["neurology","neur- (nerve) + -logy (study of)","the study of nerves","the branch of medicine dealing with the nervous system"],
+  ["neural","neur- (nerve) + -al","of a nerve","relating to nerves or the nervous system"],
+  ["neurotic","neur- (nerve) + -otic","of a nerve condition","anxious and overly sensitive"],
+  ["neurosis","neur- (nerve) + -osis (condition)","a nerve condition","a mild mental disorder marked by anxiety"],
+  ["neuralgia","neur- (nerve) + alg- (pain) + -ia","nerve pain","sharp pain along a nerve"],
+  ["neuroscience","neur- (nerve) + science (from Latin scientia, knowledge)","nerve-knowledge","the science of the brain and nervous system"]
+ ]},
+ {id:"zoon", name:"zoon", parts:"ζῷον", stems:"zo-", gloss:"animal", w:[
+  ["zoo","zo- (animal) + -o","short for zoological garden: animal garden","a park where wild animals are kept for the public to see"],
+  ["zoology","zo- (animal) + -logy (study of)","the study of animals","the science of animals"],
+  ["zodiac","zo- (animal) + -di- (from -idion, little) + -ac","the circle of little animals","the band of sky divided into twelve star signs"],
+  ["protozoa","proto- (first) + zo- (animal) + -a","first animals","single-celled organisms such as amoebas"],
+  ["zooplankton","zo- (animal) + plankton (drifting)","animal drifters","tiny animals that drift in the sea or in fresh water"]
+ ]},
+ {id:"helios", name:"helios", parts:"ἥλιος", stems:"heli-", gloss:"sun", w:[
+  ["helium","heli- (sun) + -um (element)","the sun element","a very light gas, first detected in the sun"],
+  ["heliocentric","heli- (sun) + centr- (center) + -ic","sun-centered","having the sun as the center"],
+  ["heliotrope","heli- (sun) + trop- (turn)","sun-turner","a plant whose flowers turn toward the sun"],
+  ["perihelion","peri- (near) + heli- (sun) + -on","near the sun","the point in an orbit closest to the sun"],
+  ["aphelion","ap- (away from) + heli- (sun) + -on","away from the sun","the point in an orbit farthest from the sun"]
+ ]},
+ {id:"aster", name:"aster, astron", parts:"ἀστήρ, also ἄστρον", stems:"astr-, aster-", gloss:"star", w:[
+  ["astronaut","astr- (star) + naut- (sailor)","star-sailor","a person trained to travel in space"],
+  ["astronomy","astr- (star) + nom- (arranging, law) + -y","star-arranging","the science of stars, planets and space"],
+  ["asteroid","aster- (star) + -oid (resembling)","star-like","a small rocky body orbiting the sun"],
+  ["asterisk","aster- (star) + -isk (little)","little star","the star-shaped symbol used to mark a note"],
+  ["astrology","astr- (star) + -logy (account of)","an account of the stars","the belief that the stars influence human lives"],
+  ["disaster","dis- (bad; a Latin prefix) + astr- (star)","ill-starred","a sudden event causing great damage"],
+  ["astrophysics","astr- (star) + phys- (nature) + -ics","star-physics","the physics of stars and other bodies in space"]
+ ]},
+ {id:"lithos", name:"lithos", parts:"λίθος", stems:"lith-", gloss:"stone", w:[
+  ["monolith","mono- (single) + lith- (stone)","single stone","a large single block of stone; something huge and uniform"],
+  ["megalith","mega- (great) + lith- (stone)","great stone","a huge stone used in prehistoric monuments"],
+  ["lithograph","lith- (stone) + graph- (draw)","stone-drawing","a print made from a design drawn on stone"],
+  ["neolithic","neo- (new) + lith- (stone) + -ic","of the new stone age","of the later Stone Age, when farming began"],
+  ["paleolithic","paleo- (old) + lith- (stone) + -ic","of the old stone age","of the early Stone Age"],
+  ["lithium","lith- (stone) + -ium (element)","the stone element","the lightest metal, used in batteries"]
+ ]},
+ {id:"chroma", name:"chroma", parts:"χρῶμα", stems:"chrom-", gloss:"color", w:[
+  ["chrome","chrom- (color) + -e","color","a shiny metal plating, from chromium, named for its colorful compounds"],
+  ["monochrome","mono- (single) + chrom- (color)","single-colored","in one color, or in black and white"],
+  ["chromatic","chrom- (color) + -atic","of color","relating to color; in music, moving by half steps"],
+  ["chromosome","chrom- (color) + som- (body)","colored body","a thread of DNA that carries genes in a cell"],
+  ["polychrome","poly- (many) + chrom- (color)","many-colored","decorated in several colors"]
+ ]},
+ {id:"monos", name:"monos", parts:"μόνος", stems:"mono-, mon-", gloss:"alone, single", w:[
+  ["monopoly","mono- (single) + pol- (sell) + -y","single selling","sole control of the supply of something"],
+  ["monotone","mono- (single) + ton- (pitch)","single pitch","a sound that stays on one note"],
+  ["monogram","mono- (single) + gram- (letter)","single letter","a design made of a person's initials"],
+  ["monastery","mon- (alone) + -astery (place for living so)","a place for living alone","a building where monks live"],
+  ["monogamy","mono- (single) + gam- (marriage) + -y","single marriage","the practice of having one spouse at a time"],
+  ["monosyllable","mono- (single) + syllab- (syllable)","single syllable","a word of one syllable"]
+ ]},
+ {id:"polys", name:"polys", parts:"πολύς", stems:"poly-", gloss:"many", w:[
+  ["polygon","poly- (many) + gon- (angle)","many-angled","the general name for any flat shape with straight sides, such as a triangle or a square"],
+  ["polyglot","poly- (many) + glot- (tongue)","many-tongued","a person who speaks several languages"],
+  ["polygamy","poly- (many) + gam- (marriage) + -y","many marriages","the practice of having more than one spouse at once"],
+  ["polymer","poly- (many) + mer- (part)","of many parts","a substance made of long chains of repeating units"],
+  ["polymath","poly- (much) + math- (learning)","much-learned","a person with wide knowledge of many subjects"],
+  ["polysyllabic","poly- (many) + syllab- (syllable) + -ic","many-syllabled","having several syllables"]
+ ]},
+ {id:"pan", name:"pan", parts:"πᾶν", stems:"pan-, pant-", gloss:"all", w:[
+  ["panorama","pan- (all) + horama (view)","a view of all","a wide, unbroken view of a whole area"],
+  ["panacea","pan- (all) + akos (cure) + -ea","all-healing","a cure for every problem"],
+  ["pandemonium","pan- (all) + daimon (spirit, demon) + -ium","the place of all demons","wild uproar and confusion"],
+  ["pantomime","pant- (all) + mim- (imitator)","imitator of everything","acting by gestures without words"],
+  ["panoply","pan- (all) + hopl- (armor) + -y","all the armor","a complete and impressive array"],
+  ["pancreas","pan- (all) + kreas (flesh)","all flesh","a gland behind the stomach that makes insulin and digestive juices"]
+ ]},
+ {id:"krinein", name:"krinein", parts:"κρίνειν", stems:"crit-, cris-", gloss:"to judge", w:[
+  ["critic","crit- (judge) + -ic","able to judge","a person who judges the merits of something"],
+  ["crisis","cris- (deciding) + -is","a decision, a turning point","a time of great difficulty when a decision must be made"],
+  ["critical","crit- (judge) + -ical","of judging","finding fault; of decisive importance"],
+  ["criterion","crit- (judge) + -erion (means)","a means of judging","a standard by which something is judged"],
+  ["hypocrite","hypo- (under) + crit- (judge, decide)","one who answers on stage: an actor","a person who pretends to virtues they lack"]
+ ]},
+ {id:"kryptein", name:"kryptein", parts:"κρύπτειν", stems:"crypt-, cryph-", gloss:"to hide", w:[
+  ["crypt","crypt- (hidden)","a hidden place","an underground room beneath a church"],
+  ["cryptic","crypt- (hidden) + -ic","hidden","mysterious or obscure in meaning"],
+  ["encrypt","en- (in) + crypt- (hidden)","to put into hiding","to convert into code"],
+  ["cryptogram","crypt- (hidden) + gram- (something written)","a hidden writing","a message written in code"],
+  ["cryptography","crypt- (hidden) + graph- (write) + -y","hidden writing","the art of writing and solving codes"],
+  ["apocryphal","apo- (away) + cryph- (hidden) + -al","hidden away","of doubtful authenticity, though widely told as true"]
+ ]},
+ {id:"gnosis", name:"gnosis", parts:"γνῶσις", stems:"gnos-", gloss:"knowledge", w:[
+  ["diagnosis","dia- (apart) + gnos- (knowing) + -is","a telling apart","the identification of an illness or problem"],
+  ["prognosis","pro- (before) + gnos- (knowing) + -is","knowing beforehand","a forecast of the likely course of an illness"],
+  ["agnostic","a- (not) + gnos- (knowing) + -tic","not knowing","a person who holds that the existence of God cannot be known"],
+  ["gnostic","gnos- (knowing) + -tic","knowing","relating to knowledge, especially secret spiritual knowledge"]
+ ]},
+ {id:"sphaira", name:"sphaira", parts:"σφαῖρα", stems:"spher-", gloss:"ball, globe", w:[
+  ["sphere","spher- (ball) + -e","a ball","a perfectly round solid shape"],
+  ["atmosphere","atmo- (vapor) + spher- (globe)","vapor-globe","the layer of gases around a planet"],
+  ["hemisphere","hemi- (half) + spher- (globe)","half-globe","half of the earth or of a ball"],
+  ["spherical","spher- (ball) + -ical","ball-shaped","shaped like a ball"],
+  ["lithosphere","lith- (stone) + spher- (globe)","stone-globe","the rigid outer shell of the earth"]
+ ]},
+ {id:"thesis", name:"thesis", parts:"θέσις", stems:"thes-, thet-", gloss:"a placing", w:[
+  ["hypothesis","hypo- (under) + thes- (placing) + -is","a placing under, a foundation","an idea proposed as a starting point for testing"],
+  ["synthesis","syn- (together) + thes- (placing) + -is","a putting together","the combining of parts into a whole"],
+  ["antithesis","anti- (against) + thes- (placing) + -is","a setting against","the direct opposite"],
+  ["parenthesis","par- (beside) + en- (in) + thes- (placing) + -is","a putting in beside","a remark set off inside a sentence; one of a pair of curved marks"],
+  ["epithet","epi- (upon) + thet- (placed)","something placed upon, added","a descriptive word or phrase attached to a name"],
+  ["prosthesis","pros- (in addition) + thes- (placing) + -is","an addition","an artificial body part"]
+ ]},
+ {id:"tome", name:"tome", parts:"τομή", stems:"tom-", gloss:"a cutting", w:[
+  ["atom","a- (not) + tom- (cut)","uncuttable","the smallest unit of a chemical element"],
+  ["anatomy","ana- (up) + tom- (cut) + -y","a cutting up","the study of the structure of the body"],
+  ["epitome","epi- (upon, into) + tom- (cut) + -e","a cutting short, an abridgment","a perfect example of a quality or type"],
+  ["dichotomy","dicho- (in two) + tom- (cut) + -y","a cutting in two","a sharp division into two opposed parts"],
+  ["lobotomy","lobo- (lobe) + tom- (cut) + -y","a cutting of a lobe","a brain operation, once used to treat mental illness, that cuts into a lobe"],
+  ["appendectomy","appendix (Latin, something hung on) + ec- (out) + tom- (cut) + -y","a cutting out of the appendix","surgical removal of the appendix"]
+ ]},
+ {id:"pyr", name:"pyr", parts:"πῦρ", stems:"pyr-", gloss:"fire", w:[
+  ["pyre","pyr- (fire) + -e","a fire","a heap of wood for burning a body in a funeral rite"],
+  ["pyromaniac","pyr- (fire) + mania (madness) + -c","one with fire-madness","a person with an urge to set fires"],
+  ["pyrite","pyr- (fire) + -ite (mineral)","the fire mineral","a brassy yellow mineral that sparks when struck; fool's gold"],
+  ["pyroclastic","pyr- (fire) + clast- (broken) + -ic","broken by fire","made of rock fragments thrown out by a volcano"],
+  ["antipyretic","anti- (against) + pyr- (fire, fever) + -etic","against fever","a drug that reduces fever"]
+ ]},
+ {id:"orthos", name:"orthos", parts:"ὀρθός", stems:"orth-", gloss:"straight, correct", w:[
+  ["orthodox","orth- (correct) + dox- (opinion)","of correct opinion","following accepted beliefs or practices"],
+  ["orthodontist","orth- (straight) + odont- (tooth) + -ist","tooth-straightener","a dentist who corrects the position of teeth"],
+  ["orthopedic","orth- (straight) + ped- (child) + -ic","straightening children","relating to the treatment of bones and joints"],
+  ["orthography","orth- (correct) + graph- (write) + -y","correct writing","the spelling system of a language"],
+  ["orthogonal","orth- (straight, upright) + gon- (angle) + -al","right-angled","at right angles"]
+ ]},
+ {id:"mania", name:"mania", parts:"μανία", stems:"mania, mani-", gloss:"madness", w:[
+  ["monomania","mono- (single) + mania (madness)","single madness","an obsession with one idea or subject"],
+  ["maniac","mani- (madness) + -ac","one seized by madness","a person behaving wildly; an obsessive enthusiast"],
+  ["kleptomania","klepto- (thief) + mania (madness)","thief-madness","an irresistible urge to steal"],
+  ["megalomania","megalo- (great) + mania (madness)","greatness-madness","an obsession with power, or a delusion of one's own greatness"],
+  ["bibliomania","bibli- (book) + mania (madness)","book-madness","an extreme passion for collecting books"]
+ ]},
+ {id:"gonia", name:"gonia", parts:"γωνία", stems:"gon-", gloss:"angle", w:[
+  ["pentagon","penta- (five) + gon- (angle)","five-angled","a shape with five sides"],
+  ["hexagon","hexa- (six) + gon- (angle)","six-angled","a shape with six sides"],
+  ["octagon","octa- (eight) + gon- (angle)","eight-angled","a shape with eight sides"],
+  ["diagonal","dia- (across) + gon- (angle) + -al","from angle to angle","a straight line joining opposite corners"],
+  ["trigonometry","tri- (three) + gon- (angle) + metr- (measure) + -y","triangle-measuring","the mathematics of triangles and angles"]
+ ]},
+ {id:"ergon", name:"ergon", parts:"ἔργον", stems:"erg-, urg-", gloss:"work", w:[
+  ["energy","en- (in, at) + erg- (work) + -y","being at work","the power to do work or to be active"],
+  ["synergy","syn- (together) + erg- (work) + -y","working together","combined action that achieves more than its parts could separately"],
+  ["ergonomics","erg- (work) + nom- (law) + -ics","the laws of work","the design of tools and workplaces to fit the people who use them"],
+  ["allergy","all- (other) + erg- (work, activity) + -y","other-working: an altered reaction","a harmful bodily reaction to a normally harmless substance"],
+  ["metallurgy","metall- (metal) + urg- (work) + -y","metal-working","the science of extracting and working metals"],
+  ["liturgy","lit- (public, of the people) + urg- (work) + -y","public work","the set form of public worship"],
+  ["surgery","chir- (hand; worn down to s-) + urg- (work) + -ery","hand-work","the treatment of injury or disease by cutting into the body"]
+ ]},
+ {id:"nomos", name:"nomos", parts:"νόμος", stems:"nom-", gloss:"law, custom", w:[
+  ["economy","eco- (house) + nom- (managing, law) + -y","household management","the system of money, trade and industry of a country"],
+  ["taxonomy","taxo- (arrangement) + nom- (law, method) + -y","the rules of arrangement","the science of classifying living things"],
+  ["gastronomy","gastro- (stomach) + nom- (law) + -y","the law of the stomach","the art of choosing, cooking and enjoying good food"],
+  ["agronomy","agro- (field) + nom- (managing) + -y","field management","the science of soil and crop production"],
+  ["anomie","a- (without) + nom- (law) + -ie","lawlessness","a breakdown of the standards and values of a society"]
+ ]},
+ {id:"physis", name:"physis", parts:"φύσις", stems:"phys-", gloss:"nature", w:[
+  ["physics","phys- (nature) + -ics","natural things","the science of matter, energy and forces"],
+  ["physical","phys- (nature) + -ical","of nature","relating to the body or to material things"],
+  ["physician","phys- (nature) + -ician","one skilled in natural science","a medical doctor"],
+  ["physiology","phys- (nature) + -logy (study of)","the study of nature","the science of how living bodies work"],
+  ["metaphysics","meta- (after) + phys- (nature) + -ics","the works after the Physics, as Aristotle's books were ordered","the branch of philosophy that asks what is real and what exists"],
+  ["physique","phys- (nature) + -ique","natural constitution","the form and build of a person's body"]
+ ]},
+ {id:"protos", name:"protos", parts:"πρῶτος", stems:"proto-, prot-", gloss:"first", w:[
+  ["prototype","proto- (first) + typ- (model)","first model","a first working version of a product, built for testing"],
+  ["protagonist","prot- (first) + agonist- (actor, contender)","first actor","the main character in a story"],
+  ["proton","prot- (first) + -on (particle)","the first thing","a positively charged particle in the nucleus of an atom"],
+  ["protocol","proto- (first) + coll- (glue)","the first sheet glued onto a scroll","the official rules of procedure or of correct behavior"],
+  ["protein","prot- (first) + -ein","of first importance","a nutrient that builds body tissue, found in meat, eggs and beans"],
+  ["protoplasm","proto- (first) + plasm- (something molded)","first-formed material","the living contents of a cell"]
+ ]},
+ {id:"topos", name:"topos", parts:"τόπος", stems:"top-", gloss:"place", w:[
+  ["topic","top- (place) + -ic","of a place: a commonplace","a subject of discussion or writing"],
+  ["topical","top- (place) + -ical","of a place","of current interest; applied to one area of the body"],
+  ["topography","top- (place) + graph- (write) + -y","place-writing","the shape and features of the land surface"],
+  ["utopia","u- (not) + top- (place) + -ia","no place","an imagined perfect society"],
+  ["dystopia","dys- (bad) + top- (place) + -ia","bad place","an imagined society where life is miserable"],
+  ["isotope","iso- (equal) + top- (place)","same place, that is, in the periodic table","a form of an element with a different number of neutrons"]
+ ]},
+ {id:"aer", name:"aer", parts:"ἀήρ", stems:"aer-", gloss:"air", w:[
+  ["aerial","aer- (air) + -ial","of the air","existing or happening in the air; a radio antenna"],
+  ["aerobic","aer- (air) + bio- (life) + -ic","living on air","needing oxygen; of exercise that works the heart and lungs"],
+  ["aerosol","aer- (air) + sol (short for solution)","a solution in air","a fine spray released from a pressurized can"],
+  ["aeronautics","aer- (air) + naut- (sailor) + -ics","air-sailing","the science of flight"],
+  ["aerospace","aer- (air) + space (from Latin spatium)","air and space","the industry of aircraft and spacecraft"],
+  ["aerate","aer- (air) + -ate (a Latin verb ending)","to air","to supply or mix with air"]
+ ]},
+ {id:"lysis", name:"lysis", parts:"λύσις", stems:"lys-", gloss:"a loosening", w:[
+  ["analysis","ana- (up) + lys- (loosening) + -is","a loosening up, a breaking apart","a detailed examination of something by its parts"],
+  ["paralysis","para- (beside) + lys- (loosening) + -is","a loosening at the side: a disabling","loss of the ability to move"],
+  ["catalyst","cata- (down) + lys- (loosening) + -t","something that breaks down","a substance that speeds up a chemical reaction without being used up; a cause of change"],
+  ["dialysis","dia- (apart) + lys- (loosening) + -is","a loosening apart, a separation","the cleaning of the blood by machine when the kidneys fail"],
+  ["electrolysis","electro- (electric, from elektron, amber) + lys- (loosening) + -is","loosening by electricity","the breaking down of a substance by an electric current"]
+ ]},
+ {id:"bole", name:"bole", parts:"βολή", stems:"bol-", gloss:"a throw", w:[
+  ["symbol","sym- (together) + bol- (throw)","thrown together: a token matched to prove identity","a sign that stands for something else"],
+  ["hyperbole","hyper- (beyond) + bol- (throw) + -e","a throwing beyond","deliberate exaggeration for effect"],
+  ["parabola","para- (beside) + bol- (throw) + -a","a throwing beside: a comparison","a symmetrical open curve, like the path of a ball through the air"],
+  ["metabolism","meta- (change) + bol- (throw) + -ism","a throwing into another form: change","the chemical processes by which the body turns food into energy"],
+  ["diabolical","dia- (across) + bol- (throw) + -ical","of the slanderer, who throws accusations across","devilish; wickedly cruel or clever"],
+  ["embolism","em- (in) + bol- (throw) + -ism","something thrown in: a plug","the blocking of a blood vessel by a clot or an air bubble"]
+ ]},
+ {id:"neos", name:"neos", parts:"νέος", stems:"neo-", gloss:"new", w:[
+  ["neon","neo- (new) + -n (neuter ending)","the new thing","a gas that glows in advertising signs"],
+  ["neophyte","neo- (new) + phyt- (planted)","newly planted","a beginner or a new convert"],
+  ["neologism","neo- (new) + log- (word) + -ism","new word","a newly invented word or expression"],
+  ["neonatal","neo- (new) + natal (from Latin natalis, of birth)","of the newly born","relating to newborn babies"],
+  ["neoclassical","neo- (new) + classical (from Latin classicus)","new classical","reviving the style of ancient Greece and Rome"]
+ ]}
+];
+// Roots whose meanings are close: neither is offered as a wrong answer for the other.
+const NEAR = [["skopein","opsis"], ["kosmos","ge"], ["arche","protos"], ["thesis","topos"], ["nomos","kratos"], ["nomos","arche"]];
+// Each root in Greek letters, for showing beside its name: the note on a second form is dropped ("φῶς, genitive φωτός" becomes "φῶς, φωτός").
+ROOTS.forEach(r => { r.script = r.parts.replace(/, (genitive|in compounds|also) /, ", "); r.lang = "grc"; });
+const WORDS = [], BY = {};
+ROOTS.forEach(r => { r.words = r.w.map(a => { const o = {w:a[0], src:"", build:a[1], lit:a[2], def:a[3], note:"", root:r}; WORDS.push(o); BY[o.w] = o; return o; }); });
+
+const SIZE = {questions:10};                     // the default session: 10 questions
+const LIMITS = {questions:[4, 30]};              // what the About page lets the reader choose
+const SIZE_KEY = "greek-roots-session-size";     // the one thing kept in the browser, and only once the reader changes it
+function loadSize(){
+  let v = NaN;
+  try { v = +(JSON.parse(localStorage.getItem(SIZE_KEY) || "null") || {}).questions; } catch (e) {}
+  if (Number.isInteger(v) && v >= LIMITS.questions[0] && v <= LIMITS.questions[1]) SIZE.questions = v;
+  else try { localStorage.removeItem(SIZE_KEY); } catch (e) {}   // nothing usable: earlier versions kept a number of words, not of questions
+}
+function saveSize(){ try { localStorage.setItem(SIZE_KEY, JSON.stringify(SIZE)); } catch (e) {} }
+const plural = (k, word) => k + " " + word + (k === 1 ? "" : "s");
+const THINK_SECONDS = 5;     // how long a question's options stay hidden
+const GUARD_MS = 400;        // for this long after the options appear a tap on one is ignored: it was aimed at the empty card, a moment too late
+const ADVANCE_SECONDS = 5;   // how long an answer stays up before the next question arrives by itself
+// Three parts, always in this order: A, the root inside each word; C, what each root means; B, what each word means.
+const PART = {A:"Part 1 of 3 · Find the root", C:"Part 2 of 3 · Root meaning", B:"Part 3 of 3 · Word meaning"};
+const PROMPT = {A:"Which Greek root is inside this word?", C:"What does this Greek root mean?", B:"What does this word mean?"};
+const drawn = new Set();   // words drawn since this page was opened, so "Start another" brings new ones; held in memory only
+let S = null, timer = null;
+
+function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const terms = gloss => gloss.split(/[,;]\s*/);
+
+// Take n at random from a pool, leaving out what has been used while enough fresh ones remain. `key` names an entry.
+function pick(pool, n, used, key){
+  let fresh = pool.filter(x => !used.has(key(x)));
+  if (fresh.length < n) { pool.forEach(x => used.delete(key(x))); fresh = pool; }
+  const got = shuffle(fresh).slice(0, n);
+  got.forEach(x => used.add(key(x)));
+  return got;
+}
+// A random order in which two questions on the same root never come back to back, unless one root has more than half of them.
+function spread(items){
+  const left = shuffle(items), out = [];
+  while (left.length) {
+    const last = out.length ? out[out.length - 1].root : null, count = r => left.filter(x => x.root === r).length;
+    const top = left.reduce((a, x) => count(x.root) > count(a.root) ? x : a, left[0]);
+    // a root holding more than half of what is left has to go now, or two of its questions would end up side by side
+    const pick = (count(top.root) * 2 > left.length && top.root !== last) ? top : left.find(x => x.root !== last) || left[0];
+    out.push(left.splice(left.indexOf(pick), 1)[0]);
+  }
+  return out;
+}
+// How a session's questions are shared out over the three parts: evenly, never more than one apart. An odd question goes
+// to part 2 (what a root means) first, then to part 1 (find the root); part 3 (what a word means) comes last.
+// So 10 questions are 3, 4 and 3.
+function split(q){
+  const base = Math.floor(q / 3), extra = q % 3;
+  return {A:base + (extra > 1 ? 1 : 0), C:base + (extra > 0 ? 1 : 0), B:base};
+}
+// A session: as many words as there are questions, drawn at random from the whole bank, one word to a question.
+// A part 1 word is asked about its root, a part 2 word lends its root to be asked about, a part 3 word is asked for its meaning.
+// Nothing else is arranged: the same root may turn up in more than one part, or twice in one.
+function draw(){
+  const n = split(SIZE.questions), all = pick(WORDS, SIZE.questions, drawn, w => w.w);
+  const a = all.slice(0, n.A), c = all.slice(n.A, n.A + n.C), b = all.slice(n.A + n.C);
+  const item = (kind, root, word) => ({kind:kind, root:root, word:word, miss:0});
+  return {all:all, words:a.concat(b), partOne:a, asked:c.map(w => w.root), roots:all.map(w => w.root).filter((r, k, list) => list.indexOf(r) === k),
+    queue:spread(a.map(w => item("A", w.root, w))).concat(spread(c.map(w => item("C", w.root, null))), spread(b.map(w => item("B", w.root, w))))};
+}
+// Wrong options: two from this session where possible, so they cannot be ruled out as strangers, and the rest from the whole bank.
+function makeQuestion(item, ses){
+  const sRoots = ses.roots, sWords = ses.words;
+  const mix = (inside, outside) => { const a = shuffle(inside).slice(0, 2); return a.concat(shuffle(outside).slice(0, 3 - a.length)); };
+  if (item.kind === "A") {
+    // Options are root names only: what a root means is asked in part 2.
+    const w = item.word, clash = r => r.stems.split(", ").some(s => w.build.indexOf(s) >= 0 || w.w.indexOf(s.replace(/-/g, "")) >= 0);   // a root that is part of this word, or looks as if it is, would be a second right answer
+    const ok = r => r !== item.root && !clash(r);
+    const others = mix(sRoots.filter(ok), ROOTS.filter(r => ok(r) && sRoots.indexOf(r) < 0));
+    return {kind:"A", root:item.root, word:w, opts:shuffle([item.root].concat(others)).map(r => r.name), answer:item.root.name, hidden:true};
+  }
+  if (item.kind === "C") {
+    // Wrong options must not share a sense with the right one or with each other. That rules out roots whose meanings share
+    // a word (kratos and dynamis both mean "power") and roots listed together in NEAR (skopein "to look at" and opsis "sight").
+    const overlap = (a, b) => terms(a.gloss).some(t => terms(b.gloss).indexOf(t) >= 0) || NEAR.some(p => p.indexOf(a.id) >= 0 && p.indexOf(b.id) >= 0), others = [];
+    const take = (pool, max) => shuffle(pool).forEach(r => { if (others.length < max && r !== item.root && !overlap(r, item.root) && !others.some(o => o === r || overlap(o, r))) others.push(r); });
+    take(sRoots, 2); take(ROOTS.filter(r => sRoots.indexOf(r) < 0), 3); take(ROOTS, 3);
+    return {kind:"C", root:item.root, word:null, opts:shuffle([item.root].concat(others)).map(r => r.gloss), answer:item.root.gloss, hidden:true};
+  }
+  const w = item.word;
+  const others = mix(sWords.filter(x => x.root !== w.root), WORDS.filter(x => x.root !== w.root && sWords.indexOf(x) < 0));
+  return {kind:"B", root:item.root, word:w, opts:shuffle([w].concat(others)).map(x => x.def), answer:w.def, hidden:true};
+}
+// Other words built on the same root, for the hint and the answer card: the first few in the bank, without the word itself.
+// In part 1 the other words of part 1 are left out too, since naming one here would give its root away.
+function examples(item, ses){
+  return item.root.words.filter(w => w !== item.word && !(item.kind === "A" && ses.partOne.indexOf(w) >= 0)).slice(0, item.kind === "C" ? 4 : 3);
+}
+
+/* ---------- page ----------
+   S.phase is "ask" (a question is up), "answered" (its answer is up, counting down to the next) or "done" (results).
+   S.view is null, or the number of an earlier question being looked at again; nothing is timed while it is set. */
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// How a root is written on screen. A bank may give a root in its own script as well (r.script); the name in English letters then follows in brackets.
+const rootText = r => r.script ? r.script + " (" + r.name + ")" : r.name;
+const rootHtml = r => r.script ? '<span class="script" lang="' + (r.lang || "") + '">' + esc(r.script) + "</span> (" + esc(r.name) + ")" : esc(r.name);
+const ROOT_OF = {}; ROOTS.forEach(r => { ROOT_OF[r.name] = r; });
+
+function stopTimer(){ if (timer) { clearInterval(timer); timer = null; } }
+// Count down in the element #count, once a second, then call done.
+function countdown(seconds, done){
+  let left = seconds;
+  timer = setInterval(() => {
+    left--;
+    const c = $("count");
+    if (!c) { stopTimer(); return; }
+    if (left <= 0) { stopTimer(); done(); } else c.textContent = left;
+  }, 1000);
+}
+function focusOn(id){ try { $(id).focus({preventScroll:true}); } catch (e) {} }
+function toTop(){ try { window.scrollTo(0, 0); } catch (e) {} }
+
+const makeup = () => plural(S.ses.words.length, "word") + " and " + plural(S.ses.asked.length, "root");   // what the session asks about
+function newSession(){
+  const d = draw(), queue = d.queue;
+  S = {ses:d, items:queue.slice(), queue:queue, item:null, q:null, right:0, asked:0, history:[], phase:"ask", paused:false, view:null};
+  $("makeup").textContent = makeup();
+  nextCard();
+}
+// Move on to the next question, or to the results when none is left.
+function nextCard(){
+  S.paused = false; S.view = null;
+  S.item = S.queue[0] || null;
+  if (!S.item) { S.q = null; S.phase = "done"; }
+  else { S.q = makeQuestion(S.item, S.ses); S.q.also = examples(S.item, S.ses).map(w => w.w); S.phase = "ask"; }
+  render(); toTop();
+}
+function render(){
+  stopTimer();
+  const all = S.items.length, done = all - S.queue.length;
+  $("st-m").textContent = done;
+  $("st-n").textContent = all;
+  $("meter").style.width = (100 * done / all) + "%";
+  if (S.view !== null) renderReview();
+  else if (S.phase === "done") renderDone();
+  else if (S.phase === "answered") renderAnswer();
+  else renderQuestion();
+}
+const displayHtml = e => e.kind === "C" ? '<div class="word root">' + rootHtml(e.root) + "</div>" : '<div class="word">' + esc(e.word.w) + "</div>";
+const optionHtml = (kind, o) => kind === "A" ? '<span class="greek">' + rootHtml(ROOT_OF[o]) + "</span>" : "<span>" + esc(o) + "</span>";
+// What is shown with an answer. After "find the root" the card lays out how the word is made: its parts, what they literally
+// say, the root with its meaning, and other words built on that root. After "word meaning" it gives the meaning as well.
+function cardHtml(e){
+  const also = e.also.length ? esc(e.also.join(", ")) : "";
+  if (e.kind === "C") return '<div class="etym"><div class="word root">' + rootHtml(e.root) + "</div><div><b>" + esc(e.root.gloss) + "</b></div>" + (also ? "<div>Found in: " + also + "</div>" : "") + "</div>";
+  return '<div class="etym"><div class="word">' + esc(e.word.w) + "</div>" +
+    (e.kind === "B" ? "<div><b>" + esc(e.word.def) + "</b></div>" : "") +
+    "<div>Greek parts: " + esc(e.word.build) + "</div><div>Literally: " + esc(e.word.lit) + "</div>" +
+    '<div>Root: <span class="greek">' + rootHtml(e.root) + "</span>, " + esc(e.root.gloss) + "</div>" +
+    (also ? "<div>Also in: " + also + "</div>" : "") + "</div>";
+}
+// The card's top corner: Hint while a question is open, Back once there is an earlier question to look at.
+function corner(hint){
+  const b = (hint ? '<button class="btn ghost" id="hint">Hint</button>' : "") + (S.history.length ? '<button class="btn ghost" id="back">‹ Back</button>' : "");
+  return b ? '<div class="corner">' + b + "</div>" : "";
+}
+const hintHtml = q => '<p class="hint" id="hinted">Related words: ' + esc(q.also.join(", ")) + "</p>";
+
+// Every question keeps its options hidden while the reader thinks; they appear after 5 seconds or on request.
+function renderQuestion(){
+  const q = S.q;
+  let h = corner(!q.hinted && q.also.length) + '<div class="step">' + PART[q.kind] + '</div><p class="prompt">' + PROMPT[q.kind] + "</p>" + displayHtml(q) + (q.hinted ? hintHtml(q) : "");
+  if (q.hidden) h += '<p class="think" id="think">Think of the answer first. The options appear in <b id="count">' + THINK_SECONDS + "</b> s, or when you tap the screen.</p>";
+  h += '<div class="opts" id="opts"' + (q.hidden ? " hidden" : "") + ">";
+  q.opts.forEach((o, i) => { h += '<button class="opt" data-i="' + i + '"><span class="k">' + (i + 1) + "</span>" + optionHtml(q.kind, o) + "</button>"; });
+  $("card").innerHTML = h + "</div>";
+  $("dock").innerHTML = q.hidden ? '<button class="btn ghost grow" id="reveal">Show the options now</button>' : "";
+  if (q.hidden) { countdown(THINK_SECONDS, reveal); focusOn("reveal"); }
+}
+// The hint: other words built on the same root, the ones the answer card will list. It is put into the card as it stands,
+// so a thinking countdown that is running carries on untouched.
+function hint(){
+  const q = S.q;
+  if (S.view !== null || S.phase !== "ask" || !q || q.hinted || !q.also.length) return;
+  q.hinted = true;
+  const b = $("hint"), w = $("card").querySelector(".word");
+  if (b) { const c = b.parentNode; b.remove(); if (!c.children.length) c.remove(); }
+  if (w) w.insertAdjacentHTML("afterend", hintHtml(q));
+  if (q.hidden) focusOn("reveal");
+}
+function reveal(){
+  if (S.view !== null || S.phase !== "ask" || !S.q || !S.q.hidden) return;
+  S.q.hidden = false;
+  S.q.shownAt = Date.now();
+  render();
+}
+function grade(chosen){
+  const q = S.q, item = S.item;
+  if (S.view !== null || S.phase !== "ask" || !q || q.hidden) return;
+  const ok = q.opts[chosen] === q.answer;
+  S.asked++;
+  S.queue.shift();
+  if (ok) S.right++;
+  else {   // a miss comes back two cards later, but never leaves its own part
+    item.miss++;
+    S.queue.splice(Math.min(2, S.queue.filter(x => x.kind === item.kind).length), 0, item);
+  }
+  S.history.push({kind:q.kind, root:q.root, word:q.word, opts:q.opts, answer:q.answer, chosen:chosen, ok:ok, also:q.also});
+  S.phase = "answered"; S.paused = false;
+  render(); toTop();
+}
+// The answer replaces the question. Unless paused, the next question arrives by itself.
+function renderAnswer(){
+  const e = S.history[S.history.length - 1], last = S.queue.length === 0;
+  $("card").innerHTML = corner(false) + '<div class="step">' + PART[e.kind] + "</div>" +
+    '<div class="verdict ' + (e.ok ? "good" : "bad") + '" role="status">' + (e.ok ? "Correct." : "Not yet. This question returns in a couple of cards.") + "</div>" +
+    (e.ok ? "" : '<p class="yours">You chose: ' + (e.kind === "A" ? rootHtml(ROOT_OF[e.opts[e.chosen]]) : esc(e.opts[e.chosen])) + "</p>") + cardHtml(e);
+  const label = S.paused ? (last ? "See the results" : "Next question") : (last ? "Results in " : "Next in ") + '<b id="count">' + ADVANCE_SECONDS + "</b>";
+  $("dock").innerHTML = (S.paused ? "" : '<button class="btn ghost" id="pause">Pause</button>') + '<button class="btn grow" id="next">' + label + "</button>";
+  if (!S.paused) countdown(ADVANCE_SECONDS, nextCard);
+  focusOn("next");
+}
+function pause(){ if (S.view === null && S.phase === "answered" && !S.paused) { S.paused = true; render(); } }
+// Look at an earlier question again. Opening the review holds the answer on screen, so nothing moves on meanwhile.
+function back(){
+  if (!S.history.length) return;
+  if (S.view !== null) { if (S.view > 0) S.view--; }
+  else {
+    if (S.phase === "answered") S.paused = true;
+    S.view = (S.phase === "answered" && S.history.length > 1) ? S.history.length - 2 : S.history.length - 1;
+  }
+  render(); toTop();
+}
+function forward(){
+  if (S.view === null) return;
+  if (S.view >= S.history.length - 1) S.view = null; else S.view++;
+  render(); toTop();
+}
+function toLive(){ S.view = null; render(); toTop(); }
+function renderReview(){
+  const i = S.view, e = S.history[i];
+  let h = '<div class="step">Question ' + (i + 1) + " of " + S.history.length + "</div>" +
+    '<div class="verdict ' + (e.ok ? "good" : "bad") + '">' + (e.ok ? "You got this right." : "You missed this one.") + "</div>" +
+    '<p class="prompt">' + PROMPT[e.kind] + "</p>" + displayHtml(e) + '<div class="opts">';
+  e.opts.forEach((o, k) => {
+    const right = o === e.answer, mine = k === e.chosen;
+    h += '<div class="opt' + (right ? " right" : mine ? " wrong" : "") + '"><span class="k">' + (k + 1) + "</span>" + optionHtml(e.kind, o) +
+      (right ? '<span class="tag">correct</span>' : mine ? '<span class="tag">your pick</span>' : "") + "</div>";
+  });
+  $("card").innerHTML = h + "</div>" + cardHtml(e);
+  $("dock").innerHTML = '<button class="btn ghost" id="vprev" aria-label="Earlier question"' + (i === 0 ? " disabled" : "") + ">‹</button>" +
+    '<button class="btn grow" id="live">' + (S.phase === "done" ? "Back to results" : "Back to current question") + "</button>" +
+    '<button class="btn ghost" id="vnext" aria-label="Later question">›</button>';
+  focusOn("live");
+}
+function renderDone(){
+  const pill = n => n ? ' <span class="pill">missed ' + n + "</span>" : "", root = r => '<span class="greek">' + rootHtml(r) + "</span>";
+  const rows = S.items.map(x => "<tr><td>" +
+    (x.kind === "A" ? "Root of <b>" + esc(x.word.w) + "</b>" : x.kind === "C" ? "Meaning of " + root(x.root) : "Meaning of <b>" + esc(x.word.w) + "</b>") + pill(x.miss) + "</td><td>" +
+    (x.kind === "A" ? root(x.root) + ", " + esc(x.root.gloss) : x.kind === "C" ? esc(x.root.gloss) : esc(x.word.def)) + "</td></tr>").join("");
+  $("card").innerHTML = '<div class="step">Session complete</div><div class="word">Euge!</div>' +
+    '<p class="prompt">You worked through ' + makeup() + " and got " + S.right + " of " + S.asked + " answers right.</p>" +
+    '<div class="scroll"><table><thead><tr><th>Asked</th><th>Answer</th></tr></thead><tbody>' + rows + "</tbody></table></div>";
+  $("dock").innerHTML = '<button class="btn ghost grow" id="review">Review answers</button><button class="btn grow" id="another">Start another</button>';
+}
+function renderFamilies(){
+  const q = $("find").value.trim().toLowerCase();
+  let html = "";
+  ROOTS.forEach(r => {
+    const rootHit = !q || r.name.indexOf(q) >= 0 || r.gloss.toLowerCase().indexOf(q) >= 0 || (r.script || "").toLowerCase().indexOf(q) >= 0;
+    const ws = rootHit ? r.words : r.words.filter(w => w.w.indexOf(q) >= 0);
+    if (!ws.length) return;
+    html += '<div class="family"><h2><span class="greek">' + rootHtml(r) + "</span> · " + esc(r.gloss) + "</h2>" +
+      '<p class="parts">' + 'In Greek: <span lang="grc">' + esc(r.parts) + "</span>. In English words it shows up as " + esc(r.stems) + ".</p>" +
+      '<div class="scroll"><table><thead><tr><th>Word</th><th>Built from</th><th>Literally</th><th>Meaning</th></tr></thead><tbody>' +
+      ws.map(w => "<tr><td>" + esc(w.w) + "</td><td>" + esc(w.build) + "</td><td>" + esc(w.lit) + "</td><td>" + esc(w.def) + "</td></tr>").join("") +
+      "</tbody></table></div></div>";
+  });
+  $("families").innerHTML = html || '<p class="note">No root or word matches that search.</p>';
+  $("bank").innerHTML = "<b>" + WORDS.length + "</b> words in <b>" + ROOTS.length + "</b> root families";
+}
+// Leaving the quiz, or the screen going dark, holds everything: no countdown runs unseen.
+function hold(){ stopTimer(); if (S && S.phase === "answered") S.paused = true; }
+function show(which){
+  const quiz = which === "test";
+  if (!quiz) hold();
+  $("view-test").hidden = !quiz; $("view-about").hidden = quiz;
+  $("nav").textContent = quiz ? "About" : "Back to quiz";
+  if (quiz) render(); else { renderAbout(); renderFamilies(); }
+  toTop();
+}
+// The About page describes the session at its current size.
+function renderAbout(){
+  const q = SIZE.questions, n = split(q);
+  $("set-questions").value = q;
+  $("set-note").textContent = "That is " + n.A + " to find a root, " + n.C + " on what a root means and " + n.B + " on what a word means. Changing it starts a new session.";
+  $("how-size").textContent = "A session is " + q + " questions in three parts, always in this order: find the Greek root inside a word (" + n.A + "), then say what a root means (" + n.C + "), then pick a word's meaning (" + n.B + "). " +
+    "The parts are never more than one question apart in size; an odd question goes to the root meanings first, then to finding roots.";
+  $("how-parts").textContent = "For each session the app draws " + q + " words at random from the whole bank, one for each question. A part 1 word is asked about its root, a part 2 word lends its root, " +
+    "and a part 3 word is asked for its meaning. Nothing else is arranged, so the same root can come up more than once.";
+}
+function init(){
+  loadSize();
+  const sel = $("set-questions");
+  for (let v = LIMITS.questions[0]; v <= LIMITS.questions[1]; v++) sel.add(new Option(v, v));
+  sel.addEventListener("change", () => { SIZE.questions = +sel.value; saveSize(); newSession(); hold(); renderAbout(); });
+  $("card").addEventListener("click", e => {
+    const o = e.target.closest("button.opt");
+    if (o) { if (Date.now() - (S.q && S.q.shownAt || 0) >= GUARD_MS) grade(+o.dataset.i); }
+    else if (e.target.closest("#back")) back();
+    else if (e.target.closest("#hint")) hint();
+  });
+  $("dock").addEventListener("click", e => {
+    const b = e.target.closest("button");
+    if (!b || b.disabled) return;
+    if (b.id === "next") nextCard();
+    else if (b.id === "pause") pause();
+    else if (b.id === "reveal") reveal();
+    else if (b.id === "vprev") back();
+    else if (b.id === "vnext") forward();
+    else if (b.id === "live") toLive();
+    else if (b.id === "review") { S.view = 0; render(); toTop(); }
+    else if (b.id === "another") newSession();
+  });
+  // While a question's options are hidden, a tap anywhere on the quiz that is not a button shows them.
+  document.addEventListener("click", e => {
+    if ($("view-test").hidden || !S || S.view !== null || S.phase !== "ask" || !S.q || !S.q.hidden) return;
+    if (e.target.closest("button, a, input, select, label")) return;
+    reveal();
+  });
+  document.addEventListener("keydown", e => {
+    if ($("view-test").hidden || !S || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "ArrowLeft") back();
+    else if (e.key === "ArrowRight") { if (S.view !== null) forward(); else if (S.phase === "answered") nextCard(); }
+    else if (e.key === "Escape") { if (S.view !== null) toLive(); }
+    else if (e.key === "p" || e.key === "P") pause();
+    else if (e.key === "h" || e.key === "H") hint();
+    else if (S.view === null && S.phase === "ask" && !S.q.hidden) { const i = "1234".indexOf(e.key); if (e.key.length === 1 && i >= 0 && i < S.q.opts.length) grade(i); }
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) hold();
+    else if (!$("view-test").hidden) render();
+  });
+  $("find").addEventListener("input", renderFamilies);
+  $("nav").addEventListener("click", () => show($("view-test").hidden ? "test" : "about"));
+  newSession();
+}
+if (typeof document !== "undefined") init();
+</script>
+<script>
+// Keep a copy of the app on this device so it opens without a connection.
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js").then(function () { return navigator.serviceWorker.ready; }).then(function () {
+    var n = document.getElementById("offline-note");
+    if (n) { n.textContent = "This copy is saved on this device and opens without a connection."; n.hidden = false; }
+  }).catch(function () {});
+}
+</script>
+</body>
+</html>
