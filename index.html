@@ -179,7 +179,7 @@ td:first-child{font-weight:600}
         <li id="how-parts"></li>
         <li>Every question hides its options for 5 seconds so you can think of the answer first. To see them sooner, tap any empty part of the screen, or the button at the bottom.</li>
         <li>Every question has a Hint button in the corner of its card. It shows other words built on the same root, and you can use it before or after the options appear.</li>
-        <li>After you answer, the answer stays for 5 seconds and the next question arrives by itself. Pause holds it there, and Next skips the wait.</li>
+        <li>After you answer, the answer stays for 5 seconds and the next question arrives by itself. Pause holds it there. To move on sooner, tap any empty part of the screen; you never need the Next button.</li>
         <li>Back shows the questions you have already answered, at any time, and one button returns you to where you were.</li>
         <li>A missed question returns a couple of cards later, within the same part.</li>
         <li>At the end you can review every question, with no time limit.</li>
@@ -924,7 +924,7 @@ function grade(chosen){
     S.queue.splice(Math.min(2, S.queue.filter(x => x.kind === item.kind).length), 0, item);
   }
   S.history.push({kind:q.kind, root:q.root, word:q.word, opts:q.opts, answer:q.answer, chosen:chosen, ok:ok, also:q.also});
-  S.phase = "answered"; S.paused = false;
+  S.phase = "answered"; S.paused = false; S.answeredAt = Date.now();
   render(); toTop();
 }
 // The answer replaces the question. Unless paused, the next question arrives by itself.
@@ -933,7 +933,7 @@ function renderAnswer(){
   $("card").innerHTML = corner(false) + '<div class="step">' + PART[e.kind] + "</div>" +
     '<div class="verdict ' + (e.ok ? "good" : "bad") + '" role="status">' + (e.ok ? "Correct." : "Not yet. This question returns in a couple of cards.") + "</div>" +
     (e.ok ? "" : '<p class="yours">You chose: ' + (e.kind === "A" ? rootHtml(ROOT_OF[e.opts[e.chosen]]) : esc(e.opts[e.chosen])) + "</p>") + cardHtml(e);
-  const label = S.paused ? (last ? "See the results" : "Next question") : (last ? "Results in " : "Next in ") + '<b id="count">' + ADVANCE_SECONDS + "</b>";
+  const label = S.paused ? (last ? "Results · tap anywhere" : "Next · tap anywhere") : (last ? "Results in " : "Next in ") + '<b id="count">' + ADVANCE_SECONDS + "</b> · or tap anywhere";
   $("dock").innerHTML = (S.paused ? "" : '<button class="btn ghost" id="pause">Pause</button>') + '<button class="btn grow" id="next">' + label + "</button>";
   if (!S.paused) countdown(ADVANCE_SECONDS, nextCard);
   focusOn("next");
@@ -1040,11 +1040,14 @@ function init(){
     else if (b.id === "review") { S.view = 0; render(); toTop(); }
     else if (b.id === "another") newSession();
   });
-  // While a question's options are hidden, a tap anywhere on the quiz that is not a button shows them.
+  // A tap anywhere on the quiz that is not a button does the next thing: while a question's options are hidden it
+  // shows them; once the question is answered it is Next (it skips the wait, or moves on when paused). The first
+  // moments after an answer are ignored, so a second tap aimed at an option cannot skip the answer card.
   document.addEventListener("click", e => {
-    if ($("view-test").hidden || !S || S.view !== null || S.phase !== "ask" || !S.q || !S.q.hidden) return;
+    if ($("view-test").hidden || !S || S.view !== null) return;
     if (e.target.closest("button, a, input, select, label")) return;
-    reveal();
+    if (S.phase === "ask" && S.q && S.q.hidden) reveal();
+    else if (S.phase === "answered" && Date.now() - (S.answeredAt || 0) >= GUARD_MS) nextCard();
   });
   document.addEventListener("keydown", e => {
     if ($("view-test").hidden || !S || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -1053,6 +1056,7 @@ function init(){
     else if (e.key === "Escape") { if (S.view !== null) toLive(); }
     else if (e.key === "p" || e.key === "P") pause();
     else if (e.key === "h" || e.key === "H") hint();
+    else if ((e.key === " " || e.key === "Enter") && S.view === null && S.phase === "answered" && !(e.target.closest && e.target.closest("button, a, input, select"))) { e.preventDefault(); nextCard(); }
     else if (S.view === null && S.phase === "ask" && !S.q.hidden) { const i = "1234".indexOf(e.key); if (e.key.length === 1 && i >= 0 && i < S.q.opts.length) grade(i); }
   });
   document.addEventListener("visibilitychange", () => {
